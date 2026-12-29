@@ -10,7 +10,7 @@
         android:format12Hour="hh:mm:ss" android:format24Hour="HH:mm:ss"
         android:gravity="center" android:includeFontPadding="false"
         android:textColor="#66DFFF" android:textSize="43sp"
-        android:fontFamily="monospace" android:textStyle="bold"
+        android:fontFamily="@font/digital7" android:textStyle="bold"
         android:letterSpacing="0.02" />
     <TextClock
         android:id="@+id/clock_date" android:layout_width="match_parent" android:layout_height="wrap_content"
