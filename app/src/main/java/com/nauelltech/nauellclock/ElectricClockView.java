@@ -67,14 +67,12 @@ public class ElectricClockView extends View {
 
         text.setTextSize(Math.max(12f, w * 0.032f));
         text.setColor(0xFF83DFF2);
-        text.setLetterSpacingCompat(0);
         canvas.drawText(dateFormat.format(new Date()).toUpperCase(new Locale("id", "ID")), w / 2f, h * 0.79f, text);
 
         Paint brand = new Paint(Paint.ANTI_ALIAS_FLAG);
         brand.setColor(0xFF54717C);
         brand.setTextAlign(Paint.Align.CENTER);
         brand.setTextSize(Math.max(9f, w * 0.021f));
-        brand.setLetterSpacingCompat(0);
         canvas.drawText("N A U E L L   T E C H", w / 2f, h * 0.88f, brand);
 
         frame++;
