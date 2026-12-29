@@ -27,12 +27,13 @@ class ClockWidgetProvider : AppWidgetProvider() {
         }
         fun schedule(context: Context) {
             val alarm = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            alarm.setInexactRepeating(AlarmManager.RTC, System.currentTimeMillis() + 60_000L,
-                60_000L, tickIntent(context))
+            // Best-effort 1-second refresh; Android may batch widget alarms to save battery.
+            alarm.setInexactRepeating(AlarmManager.RTC, System.currentTimeMillis()+1_000L,
+                1_000L, tickIntent(context))
         }
         private fun tickIntent(context: Context): PendingIntent {
             val intent = Intent(context, ClockTickReceiver::class.java)
-            return PendingIntent.getBroadcast(context, 410, intent,
+            return PendingIntent.getBroadcast(context,410,intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         }
     }
