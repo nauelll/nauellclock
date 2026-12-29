@@ -1,30 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:gravity="center"
-    android:paddingStart="14dp" android:paddingEnd="14dp"
-    android:paddingTop="10dp" android:paddingBottom="8dp"
-    android:background="@drawable/widget_background">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp"
+    android:background="@android:color/transparent">
+
     <TextClock
-        android:id="@+id/clock_time" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:format12Hour="hh:mm:ss" android:format24Hour="HH:mm:ss"
-        android:gravity="center" android:includeFontPadding="false"
-        android:textColor="#66DFFF" android:textSize="43sp"
-        android:fontFamily="@font/digital7" android:textStyle="bold"
-        android:letterSpacing="0.02" />
-    <TextClock
-        android:id="@+id/clock_date" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:format12Hour="EEEE  •  dd MMMM" android:format24Hour="EEEE  •  dd MMMM"
-        android:gravity="center" android:includeFontPadding="false"
-        android:textColor="#B8F3FF" android:textSize="11sp"
-        android:fontFamily="sans-serif-medium" android:letterSpacing="0.08"
-        android:layout_marginTop="5dp" />
-    <TextView
-        android:layout_width="wrap_content"
+        android:id="@+id/clock_time"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="NAUELL TECH"
-        android:textColor="#48BFE3"
-        android:textSize="8sp"
-        android:letterSpacing="0.20"
+        android:format12Hour="hh:mm"
+        android:format24Hour="HH:mm"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:textColor="#FFFFFF"
+        android:textSize="56sp"
+        android:fontFamily="sans-serif-light"
+        android:textStyle="normal"
+        android:letterSpacing="-0.025" />
+
+    <TextClock
+        android:id="@+id/clock_date"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:format12Hour="EEEE, dd MMMM"
+        android:format24Hour="EEEE, dd MMMM"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:textColor="#D6DCE5"
+        android:textSize="13sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.025"
         android:layout_marginTop="5dp" />
 </LinearLayout>
