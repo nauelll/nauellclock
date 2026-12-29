@@ -4,25 +4,39 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    android:paddingStart="4dp"
-    android:paddingEnd="4dp"
-    android:paddingTop="4dp"
-    android:paddingBottom="4dp"
+    android:padding="2dp"
     android:background="@android:color/transparent">
 
-    <TextClock
-        android:id="@+id/clock_time"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:format12Hour="hh:mm"
-        android:format24Hour="HH:mm"
-        android:gravity="center"
-        android:includeFontPadding="false"
-        android:textColor="#FFFFFF"
-        android:textSize="56sp"
-        android:fontFamily="sans-serif-light"
-        android:textStyle="normal"
-        android:letterSpacing="-0.025" />
+    <FrameLayout
+        android:layout_width="250dp"
+        android:layout_height="250dp"
+        android:layout_gravity="center">
+
+        <AnalogClock
+            android:id="@+id/analog_clock"
+            android:layout_width="240dp"
+            android:layout_height="240dp"
+            android:layout_gravity="center"
+            android:dial="@drawable/clock_dial_blue"
+            android:hand_hour="@drawable/clock_hand_hour_blue"
+            android:hand_minute="@drawable/clock_hand_minute_blue"
+            android:hand_second="@android:color/transparent" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|center_horizontal" android:layout_marginTop="10dp" android:text="XII" android:textColor="#72D5FF" android:textSize="15sp" android:fontFamily="serif" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|right" android:layout_marginTop="31dp" android:layout_marginRight="42dp" android:text="I" android:textColor="#72D5FF" android:textSize="14sp" android:fontFamily="serif" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_vertical|right" android:layout_marginRight="13dp" android:text="III" android:textColor="#72D5FF" android:textSize="15sp" android:fontFamily="serif" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|right" android:layout_marginBottom="31dp" android:layout_marginRight="42dp" android:text="V" android:textColor="#72D5FF" android:textSize="14sp" android:fontFamily="serif" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="10dp" android:text="VI" android:textColor="#72D5FF" android:textSize="15sp" android:fontFamily="serif" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|left" android:layout_marginBottom="31dp" android:layout_marginLeft="42dp" android:text="VII" android:textColor="#72D5FF" android:textSize="14sp" android:fontFamily="serif" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_vertical|left" android:layout_marginLeft="13dp" android:text="IX" android:textColor="#72D5FF" android:textSize="15sp" android:fontFamily="serif" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|left" android:layout_marginTop="31dp" android:layout_marginLeft="42dp" android:text="XI" android:textColor="#72D5FF" android:textSize="14sp" android:fontFamily="serif" android:textStyle="bold" />
+
+        <View
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_gravity="center"
+            android:background="@drawable/clock_center_blue" />
+    </FrameLayout>
 
     <TextClock
         android:id="@+id/clock_date"
@@ -32,9 +46,9 @@
         android:format24Hour="EEEE, dd MMMM"
         android:gravity="center"
         android:includeFontPadding="false"
-        android:textColor="#D6DCE5"
-        android:textSize="13sp"
+        android:textColor="#72D5FF"
+        android:textSize="12sp"
         android:fontFamily="sans-serif-medium"
-        android:letterSpacing="0.025"
-        android:layout_marginTop="5dp" />
+        android:letterSpacing="0.035"
+        android:layout_marginTop="0dp" />
 </LinearLayout>
