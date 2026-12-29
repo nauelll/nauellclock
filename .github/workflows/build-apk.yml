@@ -15,6 +15,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Install supplied Digital-7 font
+        run: |
+          mkdir -p app/src/main/assets/fonts app/src/main/res/font
+          base64 -d tools/digital7-subset.ttf.gz.b64 | gzip -d > app/src/main/assets/fonts/digital-7.regular.ttf
+          cp app/src/main/assets/fonts/digital-7.regular.ttf app/src/main/res/font/digital7.ttf
       - name: Build debug APK
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
