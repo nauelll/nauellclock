@@ -19,7 +19,12 @@
         android:textColor="#B8F3FF" android:textSize="11sp"
         android:fontFamily="sans-serif-medium" android:letterSpacing="0.08"
         android:layout_marginTop="5dp" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="⚡ NAUELL TECH ⚡" android:textColor="#48BFE3"
-        android:textSize="8sp" android:letterSpacing="0.20" android:layout_marginTop="5dp" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="NAUELL TECH"
+        android:textColor="#48BFE3"
+        android:textSize="8sp"
+        android:letterSpacing="0.20"
+        android:layout_marginTop="5dp" />
 </LinearLayout>
