@@ -18,6 +18,8 @@ public class ElectricClockView extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint digital = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private Typeface digitalTypeface;
     private final SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm:ss", Locale.getDefault());
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("EEEE • dd MMMM yyyy", new Locale("id", "ID"));
     private final RectF rect = new RectF();
@@ -41,6 +43,8 @@ public class ElectricClockView extends View {
         text.setColor(0xFFB8F5FF);
         text.setTextAlign(Paint.Align.CENTER);
         text.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        try { digitalTypeface = Typeface.createFromAsset(getContext().getAssets(), "fonts/digital-7.regular.ttf"); }
+        catch (RuntimeException ignored) { digitalTypeface = Typeface.create("monospace", Typeface.NORMAL); }
     }
 
     @Override protected void onDraw(Canvas canvas) {
@@ -80,52 +84,22 @@ public class ElectricClockView extends View {
     }
 
     private void drawDigitalTime(Canvas canvas, String value, float w, float h) {
-        int count = value.length();
-        float digitW = w * 0.105f;
-        float digitH = h * 0.30f;
-        float gap = w * 0.018f;
-        float colonW = w * 0.026f;
-        float total = digitW * 6 + gap * 5 + colonW * 2 + gap * 2;
-        float x = (w - total) / 2f;
-        float top = h * 0.27f;
-        float thickness = Math.max(4f, digitW * 0.13f);
+        digital.setTypeface(digitalTypeface);
+        digital.setTextAlign(Paint.Align.CENTER);
+        digital.setAntiAlias(true);
+        digital.setTextSize(h * 0.255f);
+        float maxWidth = w * 0.88f;
+        float measured = digital.measureText(value);
+        if (measured > maxWidth) digital.setTextSize(digital.getTextSize() * maxWidth / measured);
 
-        for (int i = 0; i < count; i++) {
-            char c = value.charAt(i);
-            if (c == ':') {
-                drawColon(canvas, x + colonW / 2f, top + digitH * 0.48f, thickness);
-                x += colonW + gap;
-            } else {
-                drawDigit(canvas, c - '0', x, top, digitW, digitH, thickness);
-                x += digitW + gap;
-            }
-        }
-    }
-
-    private void drawDigit(Canvas canvas, int digit, float x, float y, float w, float h, float t) {
-        float half = h / 2f;
-        float inset = t * 0.7f;
-        float[][] lines = {
-            {x + inset, y + inset, x + w - inset, y + inset},
-            {x + w - inset, y + inset, x + w - inset, y + half - inset},
-            {x + w - inset, y + half + inset, x + w - inset, y + h - inset},
-            {x + inset, y + h - inset, x + w - inset, y + h - inset},
-            {x + inset, y + half + inset, x + inset, y + h - inset},
-            {x + inset, y + inset, x + inset, y + half - inset},
-            {x + inset, y + half, x + w - inset, y + half}
-        };
-        for (int i = 0; i < 7; i++) {
-            boolean on = (SEGMENTS[digit] & (1 << (6 - i))) != 0;
-            float[] p = lines[i];
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(t);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setColor(on ? ELECTRIC : 0xFF10232B);
-            if (on) paint.setShadowLayer(13f, 0, 0, ELECTRIC);
-            else paint.clearShadowLayer();
-            canvas.drawLine(p[0], p[1], p[2], p[3], paint);
-            paint.clearShadowLayer();
-        }
+        float baseline = h * 0.56f;
+        digital.setColor(ELECTRIC);
+        digital.setShadowLayer(24f, 0f, 0f, ELECTRIC);
+        canvas.drawText(value, w / 2f, baseline, digital);
+        digital.setShadowLayer(8f, 0f, 0f, 0xFFB9F7FF);
+        digital.setColor(0xFFE8FCFF);
+        canvas.drawText(value, w / 2f, baseline, digital);
+        digital.clearShadowLayer();
     }
 
     private void drawColon(Canvas canvas, float x, float y, float size) {
